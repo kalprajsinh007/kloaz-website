@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /search_names.py
+
+Sitemap: https://kloaz.com/sitemap.xml

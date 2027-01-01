@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kloaz</title>
+    <meta name="description" content="Kloaz transforms raw business data into clear dashboards, reliable reporting, and actionable intelligence. Sales, finance, inventory, operations, and education analytics.">
+    <meta name="keywords" content="Kloaz, data analytics, business intelligence, custom dashboards, Power BI, Looker Studio, sales analytics, financial analytics, data cleaning, student intelligence reports, KLOAZ Education">
+    <meta name="author" content="Kloaz">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#6b1834">
+    <link rel="canonical" href="https://kloaz.com/">
+
+    <!-- Open Graph & Social Sharing Tags -->
+    <meta property="og:site_name" content="Kloaz">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="Kloaz | Data Analytics for Business Growth">
+    <meta property="og:description" content="Kloaz transforms raw fragments of data into clear dashboards, reliable reporting, and meaningful intelligence.">
+    <meta property="og:image" content="https://kloaz.com/og-image.jpg">
+    <meta property="og:image:alt" content="Kloaz - Data Analytics and Business Intelligence">
+    <meta property="og:url" content="https://kloaz.com/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kloaz | Data Analytics for Business Growth">
+    <meta name="twitter:description" content="Kloaz transforms raw fragments of data into clear dashboards, reliable reporting, and meaningful intelligence.">
+    <meta name="twitter:image" content="https://kloaz.com/og-image.jpg">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://kloaz.com/#organization",
+          "name": "Kloaz",
+          "url": "https://kloaz.com/",
+          "logo": "https://kloaz.com/favicon.svg",
+          "email": "hello@kloazdata.com",
+          "description": "Kloaz transforms raw fragments of data and turns them into meaningful intelligence — custom dashboards, reporting, and predictive analytics for businesses and schools.",
+          "founders": [
+            { "@type": "Person", "name": "Kalprajsinh Rana" },
+            { "@type": "Person", "name": "Tanmay Mehta" },
+            { "@type": "Person", "name": "Kalgi Sorathiya" }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kloaz.com/#website",
+          "url": "https://kloaz.com/",
+          "name": "Kloaz",
+          "publisher": { "@id": "https://kloaz.com/#organization" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "Service",
+          "serviceType": "Business Data Analytics & Dashboard Development",
+          "provider": { "@id": "https://kloaz.com/#organization" },
+          "description": "Data cleaning, Business Intelligence, Power BI & Looker Studio dashboards, sales, customer, and financial analytics, database services, and AI solutions."
+        },
+        {
+          "@type": "Service",
+          "name": "KLOAZ Education",
+          "serviceType": "Monthly Student Intelligence Reports",
+          "provider": { "@id": "https://kloaz.com/#organization" },
+          "description": "Transforms school Excel grade sheets into printed AI-powered monthly intelligence reports for parents and confidential class health reports for principals."
+        }
+      ]
+    }
+    </script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Google Analytics (Placeholder) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLOAZDEMO1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KLOAZDEMO1');
+    </script>
+</head>
+<body class="relative overflow-x-hidden selection:bg-maroon-100 selection:text-maroon-900">
+    <!-- ===== INTRO SPLASH SCREEN ===== -->
+    <div id="intro-splash">
+        <div class="flex flex-col items-start">
+            <div id="intro-splash-text">KLOAZ<span class="text-maroon-500">.</span></div>
+            <div id="intro-splash-sub">Not immediately, but definitely.</div>
+        </div>
+    </div>
+
+    <div class="noise-bg"></div>
+
+    <!-- ===== CONTACT MODAL ===== -->
+    <div id="contact-overlay" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/60 backdrop-blur-md p-4 pt-20 overflow-y-auto">
+        <div id="contact-modal" class="relative z-40 w-full max-w-lg bg-white/95 backdrop-blur-xl rounded-2xl border border-border shadow-2xl p-5 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 flex flex-col my-auto mt-6 sm:mt-10">
+            <!-- Close Button -->
+            <button onclick="closeContactModal()" aria-label="Close contact modal" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border text-muted hover:text-sand hover:bg-border transition-colors z-50">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            
+            <!-- Hipno popping up from top -->
+            <div id="contact-hipno-container" class="absolute -top-16 sm:-top-20 left-1/2 -translate-x-1/2 scale-75 sm:scale-100 transition-transform duration-500 translate-y-16 opacity-0 flex flex-col items-center z-10 pointer-events-none">
+                <div id="contact-hipno-dialog" class="absolute -top-9 right-0 sm:-top-10 sm:-right-16 bg-white border border-border px-3 py-1.5 rounded-xl rounded-bl-sm shadow-md flex items-center gap-1 opacity-0 transition-opacity duration-300">
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                </div>
+                <svg width="90" height="90" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-xl">
+                    <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                    <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                    <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                    <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                    <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                    <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                    <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                    <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                    <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                    <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                </svg>
+            </div>
+
+            <!-- Form Content -->
+            <div class="mt-8 relative z-20">
+                <h2 class="font-sans text-2xl font-bold text-sand mb-1">Get in Touch</h2>
+                <p class="font-mono text-[10px] text-muted tracking-widest uppercase mb-6">We'll respond shortly.</p>
+                
+                <form id="contact-modal-form">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Full Name</label>
+                            <input type="text" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="Jane Doe">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Email Address</label>
+                            <input type="email" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="jane@example.com">
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Message</label>
+                            <textarea required rows="3" class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors resize-none" placeholder="How can we help?"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full mt-6 bg-maroon-600 text-white font-sans font-medium py-3 rounded-lg hover:bg-maroon-700 transition-colors shadow-lg hover:shadow-maroon-600/20">Send Message</button>
+                </form>
+                
+                <div id="contact-modal-success" class="hidden text-center py-8">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h3 class="font-sans text-xl font-bold text-sand mb-2">Transmission Received</h3>
+                    <p class="text-sm text-muted">Thank you for reaching out. The Kloaz crew will contact you soon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCHOOL MODAL ===== -->
+    <div id="school-overlay" class="fixed inset-0 z-[1000] hidden items-center justify-center bg-black/60 backdrop-blur-md p-4 pt-20 overflow-y-auto">
+        <div id="school-modal" class="relative z-40 w-full max-w-lg bg-white/95 backdrop-blur-xl rounded-2xl border border-border shadow-2xl p-5 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 flex flex-col my-auto mt-6 sm:mt-10">
+            <!-- Close Button -->
+            <button onclick="closeSchoolModal()" aria-label="Close school modal" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border text-muted hover:text-sand hover:bg-border transition-colors z-50">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            
+            <!-- Hipno popping up from top -->
+            <div id="school-hipno-container" class="absolute -top-16 sm:-top-20 left-1/2 -translate-x-1/2 scale-75 sm:scale-100 transition-transform duration-500 translate-y-16 opacity-0 flex flex-col items-center z-10 pointer-events-none">
+                <div id="school-hipno-dialog" class="absolute -top-9 right-0 sm:-top-10 sm:-right-16 bg-white border border-border px-3 py-1.5 rounded-xl rounded-bl-sm shadow-md flex items-center gap-1 opacity-0 transition-opacity duration-300">
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0s"></div>
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
+                    <div class="w-1.5 h-1.5 bg-maroon-500 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                </div>
+                <svg width="90" height="90" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-xl">
+                    <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                    <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                    <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                    <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                    <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                    <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                    <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                    <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                    <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                    <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                </svg>
+            </div>
+
+            <!-- Form Content -->
+            <div class="mt-8 relative z-20">
+                <h2 class="font-sans text-2xl font-bold text-sand mb-1">Book a Demo</h2>
+                <p class="font-mono text-[10px] text-muted tracking-widest uppercase mb-6">KLOAZ Education Partnership</p>
+                
+                <form id="school-modal-form" onsubmit="submitSchoolModal(event)">
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Full Name</label>
+                                <input type="text" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Role</label>
+                                <select required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors">
+                                    <option value="" disabled selected>Select Role...</option>
+                                    <option value="Principal">Principal / Director</option>
+                                    <option value="Teacher">Teacher / Coordinator</option>
+                                    <option value="Admin">School Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">School Name</label>
+                            <input type="text" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="e.g., St. Xavier's High School">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Phone Number</label>
+                                <input type="tel" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="+91 98765 43210">
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold block mb-1">Total Students</label>
+                                <input type="number" required class="w-full bg-surface border border-border p-3 rounded-lg text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="e.g., 500">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full mt-6 bg-maroon-600 text-white font-sans font-medium py-3 rounded-lg hover:bg-maroon-700 transition-colors shadow-lg hover:shadow-maroon-600/20">Request Demo</button>
+                </form>
+                
+                <div id="school-modal-success" class="hidden text-center py-8">
+                    <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h3 class="font-sans text-xl font-bold text-sand mb-2">Request Received</h3>
+                    <p class="text-sm text-muted">Thank you! We will contact you shortly to schedule your demo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DEPLOY ARCHITECTURE MODAL ===== -->
+    <div id="deploy-overlay" class="fixed inset-0 z-[1000] hidden items-start md:items-center justify-center bg-black/50 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+        <div id="blueprint-anim-container" class="absolute inset-0 flex items-center justify-center flex-col pointer-events-none z-50">
+            <div id="hipno-builder" class="relative translate-x-[-100vw] transition-transform duration-[1200ms] ease-out flex flex-col items-center">
+                <div id="blueprint-item" class="absolute top-4 right-[-15px] w-8 h-8 bg-blue-500 border-2 border-blue-200 shadow-xl origin-center z-10 opacity-0 transition-opacity"></div>
+                <div id="hipno-dialog" class="hipno-dialog">
+                    <div class="font-mono text-[10px] uppercase tracking-widest text-maroon-600 font-bold mb-1">HIPNO_NOTE</div>
+                    <div class="font-sans text-xs text-sand leading-relaxed">Transmission sent. Your signal is in our inbox. The Kloaz crew will reach out to you shortly.</div>
+                </div>
+                <svg width="120" height="120" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-2xl">
+                    <rect x="4" y="0" width="8" height="2" fill="#EAB308" /><rect x="3" y="2" width="10" height="1" fill="#EAB308" />
+                    <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                    <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                    <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                    <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                    <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                    <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                    <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                    <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                    <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                    <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                </svg>
+            </div>
+        </div>
+
+        <div id="deploy-modal" class="relative z-40 w-full max-w-5xl bg-white/95 backdrop-blur-xl rounded-2xl border border-border shadow-2xl p-5 sm:p-8 md:p-10 hidden opacity-0 transition-opacity duration-500 flex flex-col md:flex-row gap-6 md:gap-10 my-4 md:my-auto">
+            <button onclick="closeDeployModal()" aria-label="Close demo modal" class="md:hidden absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-surface border border-border text-muted hover:text-sand z-50">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="flex-1 space-y-5 sm:space-y-6">
+                <div class="pr-8 md:pr-0">
+                    <h2 class="font-sans text-2xl sm:text-3xl font-bold text-sand mb-1 scroll-reveal">Initialize Analytics Instance</h2>
+                    <p class="font-mono text-xs text-muted tracking-widest uppercase">Kloaz Deployment Protocol</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 scroll-reveal gap-4">
+                    <div>
+                        <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Business Name</label>
+                        <input type="text" oninput="termLog('> Establishing business profile: ' + (this.value || '...'))" class="w-full bg-surface border border-border p-3 rounded mt-1 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="e.g. Apex Retail Group">
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Business Email</label>
+                        <input type="email" oninput="termLog('> Capturing contact email endpoint...')" class="w-full bg-surface border border-border p-3 rounded mt-1 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="name@company.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">How Many Employees In Your Company?</label>
+                    <input type="number" min="1" oninput="termLog('> Team size set to ' + (this.value || '...') + ' members...')" class="w-full bg-surface border border-border p-3 rounded mt-3 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="e.g. 85">
+                </div>
+                <div>
+                    <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Contact Number</label>
+                    <input type="tel" oninput="termLog('> Registering callback channel...')" class="w-full bg-surface border border-border p-3 rounded mt-1 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors" placeholder="+91 98765 43210">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 scroll-reveal gap-4">
+                    <div>
+                        <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Preferred Contact Window</label>
+                        <select onchange="termLog('> Preferred contact window: ' + this.value)" class="w-full bg-surface border border-border p-3 rounded mt-1 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors">
+                            <option value="Morning">Morning</option><option value="Afternoon">Afternoon</option><option value="Evening">Evening</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Primary Inquiry</label>
+                        <select onchange="termLog('> Inquiry type registered: ' + this.value)" class="w-full bg-surface border border-border p-3 rounded mt-1 text-sand text-base sm:text-sm outline-none focus:border-maroon-500 transition-colors">
+                            <option value="Dashboard Demo">Dashboard Demo</option><option value="Pricing & Onboarding">Pricing & Onboarding</option><option value="Custom Analytics Solution">Custom Analytics Solution</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Current Data Sources</label>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <button type="button" onclick="toggleSilo(this, 'Excel')" class="silo-btn px-4 py-1.5 bg-surface border border-border rounded-full text-xs text-muted hover:text-sand transition-all">Excel</button>
+                        <button type="button" onclick="toggleSilo(this, 'Google Sheets')" class="silo-btn px-4 py-1.5 bg-surface border border-border rounded-full text-xs text-muted hover:text-sand transition-all">Google Sheets</button>
+                        <button type="button" onclick="toggleSilo(this, 'Tally/ERP')" class="silo-btn px-4 py-1.5 bg-surface border border-border rounded-full text-xs text-muted hover:text-sand transition-all">Tally / ERP</button>
+                        <button type="button" onclick="toggleSilo(this, 'Database')" class="silo-btn px-4 py-1.5 bg-surface border border-border rounded-full text-xs text-muted hover:text-sand transition-all">Database</button>
+                        <button type="button" onclick="toggleSilo(this, 'Custom API')" class="silo-btn px-4 py-1.5 bg-surface border border-border rounded-full text-xs text-muted hover:text-sand transition-all">Custom API</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold mb-2 block">Primary Optimization Goal</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div onclick="selectProtocol(this, 'Revenue Growth')" class="protocol-card bg-surface p-3 rounded text-center text-xs font-medium text-sand hover:border-maroon-400 cursor-pointer border border-border">Revenue Growth Analytics</div>
+                        <div onclick="selectProtocol(this, 'Cost Optimization')" class="protocol-card bg-surface p-3 rounded text-center text-xs font-medium text-sand hover:border-maroon-400 cursor-pointer border border-border">Cost Optimization</div>
+                        <div onclick="selectProtocol(this, 'Operations Intelligence')" class="protocol-card bg-surface p-3 rounded text-center text-xs font-medium text-sand hover:border-maroon-400 cursor-pointer border border-border">Operations Intelligence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/3 bg-[#0A0A0C] border-2 border-gray-800 rounded-xl p-5 flex flex-col relative shadow-[inset_0_0_20px_rgba(0,0,0,1)]">
+                <div class="font-mono text-[10px] text-maroon-500 mb-4 border-b border-gray-800 pb-2 flex justify-between items-center tracking-widest">
+                    <span>SYSTEM_TERMINAL</span>
+                    <button onclick="closeDeployModal()" class="text-gray-500 hover:text-white px-2 py-1 bg-gray-900 rounded">ABORT [X]</button>
+                </div>
+                <div id="deploy-terminal" class="font-mono text-[10px] text-green-400 space-y-1 h-48 sm:h-64 md:h-[400px] overflow-y-auto pr-2">
+                    <div class="opacity-70">> Terminal online.</div>
+                    <div class="opacity-70">> Awaiting configuration parameters...</div>
+                </div>
+                <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4 border-t border-gray-800 pt-4">
+                    <button id="init-protocol-btn" onclick="runInitProtocol()" class="bg-gray-800 text-white text-xs font-mono font-bold py-3 sm:py-2.5 px-4 rounded hover:bg-maroon-600 hover:text-white transition-colors border border-gray-600 w-full sm:w-auto sm:flex-1 sm:mr-4">INITIALIZE PROTOCOL</button>
+                    <div class="relative w-16 h-14 flex items-end self-end shrink-0">
+                        <svg width="40" height="40" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="absolute bottom-0 right-6">
+                            <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                            <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#52525b" />
+                            <rect x="10" y="8" width="4" height="4" fill="#a1a1aa" /><rect x="11" y="9" width="1" height="1" fill="#0A0A0C" />
+                        </svg>
+                        <div class="absolute bottom-0 right-0 w-6 h-10 border border-gray-700 bg-gray-900 rounded-t-md">
+                            <div id="lever-handle" class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-8 bg-gray-400 origin-bottom transition-transform duration-300">
+                                <div class="absolute -top-2 -left-1.5 w-4 h-4 bg-red-600 rounded-full shadow-[0_0_8px_#ef4444]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="deploy-success" class="absolute inset-0 bg-maroon-900/95 hidden flex-col items-center justify-center text-center p-6 rounded-xl">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" class="mb-4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <div class="font-mono text-sm text-white mb-2 font-bold tracking-widest">DEPLOYMENT LOGGED</div>
+                    <div class="text-[10px] font-mono text-maroon-200">A team member will contact you shortly.</div>
+                    <button onclick="closeDeployModal()" class="mt-6 border border-white/30 px-4 py-2 text-[10px] font-mono text-white rounded hover:bg-white/10">ACKNOWLEDGE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="login-overlay" class="fixed inset-0 z-[1001] hidden items-center justify-center bg-black/50 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="w-full max-w-md bg-white/96 backdrop-blur-xl rounded-2xl border border-border shadow-2xl p-6 sm:p-8 md:p-10 my-auto">
+            <div class="flex items-start justify-between gap-4 mb-6">
+                <div><h2 class="font-sans text-2xl sm:text-3xl font-bold text-sand mb-1">Login</h2><p class="font-mono text-xs text-muted tracking-widest uppercase scroll-reveal">Kloaz Account Access</p></div>
+                <button onclick="closeLoginModal()" class="text-muted hover:text-sand font-mono text-xs uppercase tracking-widest">Close</button>
+            </div>
+            <form id="login-form" class="space-y-4">
+                <div><label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Email</label><input id="login-email" type="email" class="login-field mt-1" placeholder="name@company.com" autocomplete="email" required></div>
+                <div><label class="text-[10px] text-maroon-600 uppercase tracking-widest font-mono font-bold">Password</label><input id="login-password" type="password" class="login-field mt-1" placeholder="Your password" autocomplete="current-password" required></div>
+                <div class="flex items-center justify-between gap-3 pt-2">
+                    <label class="flex items-center gap-2 text-xs text-muted font-mono"><input id="login-remember" type="checkbox" class="accent-maroon-500"> Remember me</label>
+                    <button type="submit" class="bg-sand text-void font-sans font-medium py-2.5 px-5 rounded text-sm hover:bg-black transition-colors">Sign In</button>
+                </div>
+            </form>
+            <div id="login-status" class="login-status mt-4 font-mono text-xs text-muted"></div>
+        </div>
+    </div>
+
+    <!-- Services Access Removed -->
+
+    <!-- ===== AMBIENT ELEMENTS ===== -->
+    <div class="data-stream-container">
+        <div class="stream-line sl-1"></div><div class="stream-line sl-2"></div><div class="stream-line sl-3"></div><div class="stream-line sl-4"></div>
+        <div class="stream-line-horiz sl-h1"></div><div class="stream-line-horiz sl-h2"></div><div class="stream-line-horiz sl-h3"></div>
+    </div>
+    <div class="fixed top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-maroon-100/60 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-slate-100/80 blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="fixed w-full z-40 border-b border-black/5 bg-void/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0" onclick="goHome()">
+                <div class="flex items-center gap-2">
+                    <svg viewBox="0 0 100 100" class="h-7 w-auto text-sand group-hover:text-maroon-600 transition-colors" fill="currentColor">
+                        <path d="M 10 15 L 32 15 L 32 35 L 18 20 Q 13 16 10 15 Z" />
+                        <path d="M 10 85 L 32 85 L 32 65 L 18 80 Q 13 84 10 85 Z" />
+                        <polygon points="36,32 58,50 36,68" fill="#C74B6D" />
+                        <polygon points="46,15 95,15 95,30 70,70 95,70 95,85 46,85 46,70 71,30 46,30" />
+                    </svg>
+                    <span class="font-mono text-lg font-bold tracking-tight text-sand group-hover:text-maroon-600 transition-colors">KLOAZ<span class="text-maroon-500">.</span></span>
+                </div>
+                <span class="hidden sm:inline-flex px-2 py-1 rounded-full bg-maroon-50 text-maroon-700 text-[10px] font-semibold uppercase tracking-[0.18em]">Data Growth Studio</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-sans text-sm font-medium text-muted">
+                <a href="#" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='scale(1)', 150); openServicesPage(); return false;" class="hover:text-sand transition-all inline-block duration-200">Services</a>
+                <a href="#" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='scale(1)', 150); openEducationPage(); return false;" class="hover:text-sand transition-all inline-block duration-200">Education</a>
+                <a href="#" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='scale(1)', 150); openAboutPage(); return false;" class="hover:text-sand transition-all inline-block duration-200">About Us</a>
+                <a href="#" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='scale(1)', 150); openCareersPage(); return false;" class="hover:text-sand transition-all inline-block duration-200">Careers</a>
+                <a href="#mission" onclick="this.style.transform='scale(0.9)'; setTimeout(()=>this.style.transform='scale(1)', 150); goToMission(); return false;" class="hover:text-sand transition-all inline-block duration-200">Mission</a>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <button onclick="openLoginModal()" class="font-mono text-xs text-muted hover:text-sand transition-colors uppercase tracking-widest hidden sm:block">Login</button>
+                <button onclick="openDeployModal()" class="bg-sand text-void font-sans font-medium py-1.5 px-3 sm:px-4 rounded text-xs sm:text-sm hover:bg-black transition-colors whitespace-nowrap">Book Demo</button>
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-border bg-white/80 text-sand hover:bg-panel transition-colors">
+                    <svg id="mobile-menu-open-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    <svg id="mobile-menu-close-icon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-black/5 bg-white/95 backdrop-blur-xl px-4 sm:px-6 py-4 shadow-lg">
+            <div class="flex flex-col gap-1 font-sans text-base font-medium text-sand">
+                <a href="#" onclick="openServicesPage(); closeMobileMenu(); return false;" class="px-3 py-2.5 rounded-lg hover:bg-maroon-50 hover:text-maroon-600 transition-colors">Services</a>
+                <a href="#" onclick="openEducationPage(); closeMobileMenu(); return false;" class="px-3 py-2.5 rounded-lg hover:bg-maroon-50 hover:text-maroon-600 transition-colors">Education</a>
+                <a href="#" onclick="openAboutPage(); closeMobileMenu(); return false;" class="px-3 py-2.5 rounded-lg hover:bg-maroon-50 hover:text-maroon-600 transition-colors">About Us</a>
+                <a href="#" onclick="openCareersPage(); closeMobileMenu(); return false;" class="px-3 py-2.5 rounded-lg hover:bg-maroon-50 hover:text-maroon-600 transition-colors">Careers</a>
+                <a href="#mission" onclick="goToMission(); closeMobileMenu(); return false;" class="px-3 py-2.5 rounded-lg hover:bg-maroon-50 hover:text-maroon-600 transition-colors">Mission</a>
+            </div>
+            <div class="mt-3 pt-3 border-t border-border flex flex-col sm:flex-row gap-2">
+                <button onclick="openLoginModal(); closeMobileMenu();" class="sm:hidden w-full py-2.5 px-4 rounded-lg border border-border font-mono text-xs uppercase tracking-widest text-sand hover:bg-panel transition-colors">Login</button>
+                <button onclick="openContactModal(); closeMobileMenu();" class="w-full py-2.5 px-4 rounded-lg bg-maroon-600 text-white font-sans text-sm font-medium hover:bg-maroon-700 transition-colors">Contact Us</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE WRAPPER ===== -->
+    <div class="page-wrapper">
+
+        <!-- ===== HOME VIEW ===== -->
+        <div id="home-view" class="page-view page-active">
+
+            <!-- HERO SECTION -->
+            <section class="relative min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-20 flex items-center z-10 overflow-hidden">
+                <div class="absolute inset-0 bg-grid-fine z-[-1]"></div>
+                <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 mb-5 sm:mb-6 px-3 py-1 bg-maroon-50 border border-maroon-100 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-maroon-500 animate-pulse shrink-0"></span>
+                            <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-maroon-600 font-medium">Analytics for sales, finance & operations</span>
+                        </div>
+
+                        <h1 class="font-sans text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight mb-5 sm:mb-6 leading-[1.05] text-sand">
+                            We help businesses
+                            <span class="text-muted italic font-serif">make more</span> <br>
+                            money with data.
+                        </h1>
+
+                        <p class="font-sans text-base sm:text-lg text-muted max-w-xl mb-8 sm:mb-10 leading-relaxed font-light">
+                            Transform Excel sheets, sales reports, and scattered business data into clear dashboards, reliable reporting, and practical insights that help leaders act faster.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 sm:gap-4 font-mono text-xs sm:text-sm">
+                            <button onclick="openServicesPage()" class="border border-border bg-panel hover:bg-border text-sand py-3 px-5 sm:px-6 rounded transition-all flex items-center gap-2 group font-medium relative z-20">
+                                See Services
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 transition-transform"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                            <button onclick="openManifesto()" class="border border-transparent text-muted hover:text-sand py-3 px-4 sm:px-6 transition-all flex items-center gap-2 font-medium cursor-pointer relative z-20">
+                                Explore the Mission
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative h-[300px] sm:h-[420px] lg:h-[500px] w-full flex items-center justify-center">
+                        <div class="absolute bottom-6 sm:bottom-10 w-[92%] sm:w-[80%] h-[160px] sm:h-[200px] glass-panel scroll-reveal rounded-full transform rotate-x-60 perspective-1000">
+                            <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 400 200">
+                                <path d="M200,100 L150,50 L50,50" fill="none" stroke="#e1708f" stroke-width="1.5" class="data-flow-line"/>
+                                <path d="M200,100 L250,150 L350,150" fill="none" stroke="#e1708f" stroke-width="1.5" class="data-flow-line"/>
+                                <path d="M200,100 L200,20 L280,20" fill="none" stroke="#e1708f" stroke-width="1.5" class="data-flow-line"/>
+                                <circle cx="50" cy="50" r="3" fill="#C74B6D"/><circle cx="350" cy="150" r="3" fill="#C74B6D"/><circle cx="280" cy="20" r="3" fill="#C74B6D"/>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 float-slow mb-12 sm:mb-20">
+                            <svg width="140" height="140" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot w-28 h-28 sm:w-[140px] sm:h-[140px] drop-shadow-[0_15px_20px_rgba(0,0,0,0.15)]">
+                                <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                                <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                                <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                                <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                                <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                                <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                                <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                                <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                                <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                            </svg>
+                            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white/90 border border-black/10 px-2 py-0.5 rounded text-[10px] font-mono text-sand backdrop-blur-sm shadow-sm font-bold">AGENT: HIPNO_01</div>
+                            <div class="absolute -top-12 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-top-10 sm:-right-16 animate-thought z-20 drop-shadow-md">
+                                <div class="bg-white/95 border border-black/10 px-3 sm:px-4 py-2 rounded-full backdrop-blur-md flex items-center h-8 relative z-10">
+                                    <div class="hipno-story-text font-mono text-[9px] font-bold uppercase tracking-wider whitespace-nowrap"></div>
+                                </div>
+                                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 sm:left-6 sm:translate-x-0 w-3 h-3 bg-white/95 border border-black/10 rounded-full z-0"></div>
+                                <div class="hidden sm:block absolute -bottom-5 left-3 w-1.5 h-1.5 bg-white/95 border border-black/10 rounded-full z-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- ===== CORE ONTOLOGY ===== -->
+            <section class="py-24 bg-surface border-y border-border relative z-10">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                        <div>
+                            <h2 class="font-sans text-3xl font-medium text-sand mb-4 scroll-reveal">Core Ontology</h2>
+                            <p class="font-serif text-xl text-muted italic max-w-lg">We turn raw business data into clear reports and actionable decisions.</p>
+                        </div>
+                        <div class="font-mono text-xs text-muted max-w-xs border-l border-maroon-200 pl-4 leading-relaxed">
+                            Kloaz processes sales records, financial data, and operational metrics, then turns them into useful summaries for business leaders.
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 scroll-reveal gap-4">
+                        <div class="bg-void p-6 sm:p-10 border border-border rounded-xl group hover:border-maroon-200 hover:shadow-lg transition-all relative overflow-hidden">
+                            <div class="font-mono text-[10px] text-maroon-600 mb-6 sm:mb-8 uppercase tracking-widest font-bold">Module 01</div>
+                            <h3 class="font-sans text-xl font-medium text-sand mb-3">Data Ingestion Engine</h3>
+                            <p class="text-sm text-muted leading-relaxed font-light mb-2 sm:mb-10">Send your Excel files, CSV exports, or connect your ERP. We organize every transaction, invoice, and record into one clean, reliable system.</p>
+                        </div>
+                        <div class="bg-void p-6 sm:p-10 border border-border rounded-xl group hover:border-maroon-200 hover:shadow-lg transition-all">
+                            <div class="font-mono text-[10px] text-maroon-600 mb-6 sm:mb-8 uppercase tracking-widest font-bold">Module 02</div>
+                            <h3 class="font-sans text-xl font-medium text-sand mb-3">Predictive Modeling</h3>
+                            <p class="text-sm text-muted leading-relaxed font-light">Spot trends before they become problems. The system identifies declining sales, shrinking margins, and inventory risks early.</p>
+                        </div>
+                        <div class="bg-void p-6 sm:p-10 border border-border rounded-xl group hover:border-maroon-200 hover:shadow-lg transition-all md:col-span-1">
+                            <div class="font-mono text-[10px] text-maroon-600 mb-6 sm:mb-8 uppercase tracking-widest font-bold">Module 03</div>
+                            <h3 class="font-sans text-xl font-medium text-sand mb-3">Human Translation</h3>
+                            <p class="text-sm text-muted leading-relaxed font-light">We turn complex analysis into plain-language reports that CEOs, managers, and operators can actually use to make decisions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== WHY CHOOSE KLOAZ ===== -->
+            <section class="py-24 bg-surface relative z-10">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-white border border-border rounded-full shadow-sm">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-maroon-600 font-bold">The Kloaz Advantage</span>
+                        </div>
+                        <h2 class="font-sans text-4xl md:text-5xl font-bold text-sand mb-6 scroll-reveal">Why Choose Kloaz</h2>
+                        <p class="font-sans text-lg text-muted font-light">We combine cutting-edge automation with human expertise to deliver insights that actually move the needle for your business.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 scroll-reveal lg:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">AI Powered Analytics</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">We leverage advanced machine learning models to identify hidden trends, forecast revenue, and automate complex data workflows instantly.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">Human Verified Reports</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">Automation is powerful, but context is key. Every crucial dashboard and report is reviewed by our expert data analysts for absolute accuracy.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">Fast Delivery</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">Stop waiting weeks for a simple sales report. We deploy agile data pipelines that get you the answers you need in days, not months.</p>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">Custom Dashboards</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">No cookie-cutter templates. We build bespoke Power BI, Tableau, and custom web dashboards tailored exactly to your unique KPIs.</p>
+                        </div>
+
+                        <!-- Card 5 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">Data Security</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">Your data is your most valuable asset. We enforce strict enterprise-grade security protocols to ensure your information is protected and compliant.</p>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="bg-void border border-border p-8 rounded-[1.5rem] hover:-translate-y-1 hover:shadow-xl hover:border-maroon-200 transition-all duration-300 group">
+                            <div class="w-12 h-12 bg-maroon-50 rounded-xl flex items-center justify-center mb-6 text-maroon-600 group-hover:scale-110 group-hover:bg-maroon-600 group-hover:text-white transition-all duration-300">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                            </div>
+                            <h3 class="font-sans text-xl font-bold text-sand mb-3">Affordable Pricing</h3>
+                            <p class="text-sm text-muted font-light leading-relaxed">Enterprise-tier analytics without the enterprise price tag. Our lean, specialized team structure allows us to deliver massive ROI efficiently.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- ===== MISSION / ACTIVE LEDGER ===== -->
+            <section id="mission" class="py-20 md:py-32 bg-void relative z-10 overflow-hidden md:min-h-[750px]">
+                <div class="absolute left-[-10%] top-[20%] w-[50vw] h-[50vw] bg-maroon-50/50 rounded-full blur-[100px] z-[-1]"></div>
+                <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-16 h-full">
+                    <div class="w-full md:w-1/2 flex justify-center py-6 sm:py-10 relative z-20">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 sm:w-64 h-56 sm:h-64 bg-maroon-100/50 rounded-full blur-[80px]"></div>
+                        <div id="mission-book-anchor" class="relative float-slow group cursor-pointer">
+                            <svg width="280" height="280" viewBox="0 0 28 28" shape-rendering="crispEdges" class="w-52 h-52 sm:w-[280px] sm:h-[280px] drop-shadow-[0_25px_30px_rgba(0,0,0,0.1)]">
+                                <rect x="2" y="6" width="24" height="17" fill="#9f2a4f" /><rect x="1" y="5" width="26" height="17" fill="#C74B6D" />
+                                <rect x="3" y="6" width="10" height="15" fill="#FFFFFF" /><rect x="3" y="21" width="10" height="1" fill="#E4E4E7" />
+                                <rect x="13" y="6" width="2" height="16" fill="#E4E4E7" /><rect x="13" y="4" width="2" height="18" fill="#6b1834" />
+                                <g id="legacy-right-page" class="transition-opacity duration-300">
+                                    <rect x="15" y="6" width="10" height="15" fill="#FFFFFF" /><rect x="15" y="21" width="10" height="1" fill="#E4E4E7" />
+                                    <rect x="16" y="8" width="7" height="1" fill="#A1A1AA" />
+                                    <rect x="16" y="10" width="5" height="1" fill="#A1A1AA" class="nb-line-pulse" style="animation-delay: 0.5s;" />
+                                    <rect x="16" y="12" width="6" height="1" fill="#A1A1AA" />
+                                    <rect x="16" y="14" width="7" height="1" fill="#A1A1AA" class="nb-line-width" style="animation-delay: 1s; fill: #C74B6D;" />
+                                    <rect x="16" y="16" width="4" height="1" fill="#A1A1AA" />
+                                    <rect x="18" y="6" width="1" height="1" fill="#e1708f" class="nb-particle nb-particle-3" />
+                                    <rect x="22" y="8" width="1" height="1" fill="#C74B6D" class="nb-particle nb-particle-4" />
+                                    <rect x="19" y="3" width="2" height="7" fill="#4a1024" /><rect x="19" y="10" width="1" height="1" fill="#4a1024" /><rect x="20" y="10" width="1" height="1" fill="#6b1834" />
+                                </g>
+                                <rect x="5" y="8" width="6" height="1" fill="#A1A1AA" class="nb-line-pulse" />
+                                <rect x="5" y="10" width="7" height="1" fill="#A1A1AA" />
+                                <rect x="5" y="12" width="5" height="1" fill="#C74B6D" class="nb-line-width" />
+                                <rect x="5" y="14" width="6" height="1" fill="#A1A1AA" />
+                                <rect x="5" y="16" width="4" height="1" fill="#A1A1AA" class="nb-line-pulse" />
+                                <rect x="5" y="18" width="5" height="1" fill="#A1A1AA" />
+                                <rect x="6" y="7" width="1" height="1" fill="#e1708f" class="nb-particle nb-particle-1" />
+                                <rect x="11" y="5" width="1" height="1" fill="#C74B6D" class="nb-particle nb-particle-2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 relative mt-10 z-20">
+                        <div class="font-mono text-xs text-maroon-600 mb-4 uppercase tracking-widest font-bold flex items-center gap-2">
+                            <span class="w-4 h-px bg-maroon-600"></span> The Active Ledger
+                        </div>
+                        <h2 class="font-sans text-4xl lg:text-5xl font-medium text-sand mb-6 tracking-tight relative z-20 scroll-reveal">
+                            Every data point <br>
+                            <span class="text-muted italic font-serif">tells a business story.</span>
+                        </h2>
+                        <p class="font-sans text-lg text-muted mb-10 leading-relaxed font-light max-w-md relative z-20">
+                            Kloaz helps businesses see what is happening, what needs attention, and what to do next — without adding more work for your team.
+                        </p>
+                        <div class="relative inline-flex items-center w-fit mt-4">
+                            <button id="legacy-cta-btn" class="bg-sand text-void font-sans font-medium py-3.5 px-8 rounded-full hover:bg-black transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 relative z-20">Explore Our Mission</button>
+                            <div id="legacy-approach-container" class="absolute left-[100%] bottom-[-5px] z-30 opacity-0 pointer-events-none translate-x-[50vw]">
+                                <svg id="manifesto-hedgehog-svg" width="70" height="70" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-xl face-left">
+                                    <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                                    <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                                    <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                                    <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                                    <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                                    <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                                    <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                                    <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                                    <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                                    <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                                </svg>
+                            </div>
+                        </div>
+                        <div id="legacy-drawer" style="display: none;" class="mt-8 overflow-hidden w-full z-10 text-render-delay notebook-paper p-8 rounded-r-xl">
+                            <div class="pl-10">
+                                <p class="font-sans text-xl font-bold text-sand mb-4 flex items-center gap-2">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                    The Kloaz Directive
+                                </p>
+                                <p class="text-muted leading-relaxed font-medium mb-4">
+                                    We envision a world where business data is no longer a graveyard of spreadsheets, but a living, breathing ecosystem. For decades, companies have collected terabytes of data, only for it to sit unused in complex Excel files.
+                                </p>
+                                <p class="text-muted leading-relaxed font-medium mb-4">
+                                    By organizing scattered data, building real-time dashboards, and predicting business trajectories — we give leaders the ultimate superpower: <strong class="text-maroon-600 font-bold">foresight.</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- SMALL CONTACT BANNER -->
+            <section class="py-12 bg-surface border-t border-border relative z-10 flex justify-center">
+                <div class="scroll-reveal flex items-center gap-6 bg-white border border-border px-6 sm:px-8 py-5 sm:py-6 rounded-full shadow-md max-w-2xl w-[90%] justify-center sm:justify-between">
+                    <p class="font-sans font-medium text-sand m-0 hidden sm:block">Ready to simplify your business data?</p>
+                    <a href="#" onclick="openContactModal(); return false;" class="bg-maroon-600 text-white font-sans font-medium py-3 px-8 rounded-full hover:bg-maroon-700 transition-colors shadow-lg hover:shadow-maroon-600/20 whitespace-nowrap text-sm">Contact Us</a>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="bg-[#0A0A0C] border-t border-[#1F1F22] relative z-10 py-8 lg:py-6">
+                <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                        <!-- Branding & Copyright -->
+                        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+                            <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onclick="goHome()">
+                                <svg viewBox="0 0 100 100" class="h-6 w-auto text-white" fill="currentColor">
+                                    <path d="M 10 15 L 32 15 L 32 35 L 18 20 Q 13 16 10 15 Z" />
+                                    <path d="M 10 85 L 32 85 L 32 65 L 18 80 Q 13 84 10 85 Z" />
+                                    <polygon points="36,32 58,50 36,68" fill="#C74B6D" />
+                                    <polygon points="46,15 95,15 95,30 70,70 95,70 95,85 46,85 46,70 71,30 46,30" />
+                                </svg>
+                                <div class="font-mono text-lg font-bold tracking-tight text-white">KLOAZ<span class="text-maroon-500">.</span></div>
+                            </div>
+                            <div class="hidden sm:block w-px h-4 bg-gray-800"></div>
+                            <div class="font-mono text-[10px] text-gray-500 uppercase tracking-widest font-medium">&copy; 2026 Kloaz. All rights reserved.</div>
+                        </div>
+
+                        <!-- Horizontal Links -->
+                        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-sans text-xs font-light text-gray-400">
+                            <a href="#" onclick="openAboutPage(); return false;" class="hover:text-maroon-400 transition-colors">About Us</a>
+                            <a href="#" onclick="openCareersPage(); return false;" class="hover:text-maroon-400 transition-colors">Careers</a>
+                            <a href="#" onclick="openServicesPage(); return false;" class="hover:text-maroon-400 transition-colors">Services</a>
+                            <a href="#" class="hover:text-maroon-400 transition-colors">Portfolio</a>
+                            <a href="#" class="hover:text-maroon-400 transition-colors">Blog</a>
+                            <a href="#" onclick="openContactModal(); return false;" class="hover:text-maroon-400 transition-colors">Contact</a>
+                            <a href="#" class="hover:text-maroon-400 transition-colors">Privacy</a>
+                            <a href="#" class="hover:text-maroon-400 transition-colors">Terms</a>
+                        </div>
+
+                        <!-- Social Icons -->
+                        <div class="flex items-center gap-4">
+                            <a href="#" aria-label="LinkedIn" class="text-gray-500 hover:text-white transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v2"/><rect x="2" y="9" width="4" height="12" rx="1"/><circle cx="4" cy="4" r="2"/></svg>
+                            </a>
+                            <a href="#" aria-label="WhatsApp" class="text-gray-500 hover:text-white transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 11.5a8 8 0 1 0-3.7 6.7L21 21l-1.8-4.2a8 8 0 0 0 1.3-5.3Z"/></svg>
+                            </a>
+                            <a href="mailto:hello@kloazdata.com" aria-label="Email" class="text-gray-500 hover:text-white transition-colors">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ===== SERVICES VIEW (PAGE 2) ===== -->
+        <div id="services-view" class="page-view page-hidden-right">
+            <section class="py-24 relative z-10 min-h-screen overflow-hidden bg-void">
+                <div class="absolute inset-0 bg-grid-fine opacity-50"></div>
+                <div class="absolute left-[10%] top-[10%] w-[34vw] h-[34vw] bg-maroon-50/70 rounded-full blur-[120px] z-[-1]"></div>
+                
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    <div class="flex flex-col lg:flex-row items-end justify-between gap-8 mb-14 service-rise">
+                        <div class="max-w-4xl">
+                            <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 bg-maroon-50 border border-maroon-100 rounded-full">
+                                <span class="w-1.5 h-1.5 rounded-full bg-maroon-500 animate-pulse"></span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-maroon-600 font-medium">Comprehensive Capabilities</span>
+                            </div>
+                            <h2 class="font-sans text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight mb-5 leading-[1.02] text-sand">
+                                Our Service <br><span class="text-muted italic font-serif">Catalog.</span>
+                            </h2>
+                            <p class="font-sans text-base sm:text-lg text-muted max-w-2xl leading-relaxed font-light">
+                                We transform chaotic business data into predictable growth. Explore our full suite of analytics, reporting, and intelligence solutions below.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                            <button onclick="closeServicesPage()" class="border border-border text-sand hover:bg-panel py-3 px-6 rounded-full transition-colors font-medium text-sm">Back to Home</button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-rise service-stagger-1 pb-16 sm:pb-32">
+                        <div class="grid grid-cols-1 md:grid-cols-2 scroll-reveal lg:grid-cols-3 gap-8">
+                            
+                            <!-- 1. Data Cleaning -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Data Cleaning & Prep</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Data cleaning & validation</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Remove duplicate records</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Handle missing values</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Standardize formats</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Merge & split datasets</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> CSV, Excel & Google Sheets cleaning</li>
+                                </ul>
+                            </div>
+
+                            <!-- 2. BI -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Business Intelligence</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> BI consulting</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> KPI dashboard creation</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Executive dashboards</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Interactive & real-time reports</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Monthly & quarterly reporting</li>
+                                </ul>
+                            </div>
+
+                            <!-- 3. Dashboard Development -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Dashboard Development</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> <strong>Power BI:</strong> Sales, HR, Finance</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> <strong>Looker Studio:</strong> Ads, SEO, Ecommerce</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> <strong>Excel:</strong> Trackers & Budget Dashboards</li>
+                                </ul>
+                            </div>
+
+                            <!-- 4. Sales Analytics -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Sales Analytics</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Revenue & Profit analysis</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Product & Regional performance</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Customer purchasing trends</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Sales forecasting & KPI reporting</li>
+                                </ul>
+                            </div>
+
+                            <!-- 5. Customer Analytics -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Customer Analytics</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Customer segmentation & CLV</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Retention & churn analysis</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> RFM & behavior analysis</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Satisfaction reporting</li>
+                                </ul>
+                            </div>
+
+                            <!-- 6. Financial Analytics -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Financial Analytics</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Profit & Loss (P&L) reports</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Budget & cost analysis</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Expense tracking & Cash flow</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Revenue forecasting</li>
+                                </ul>
+                            </div>
+
+                            <!-- 7. Database Services -->
+                            <div class="service-card bg-surface border border-border p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-maroon-200 group">
+                                <div class="w-12 h-12 bg-panel rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-border group-hover:bg-maroon-50 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-sand mb-4">Database Services</h3>
+                                <ul class="font-sans text-sm text-muted space-y-2">
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> SQL query development & optimization</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Data extraction & migration</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Database reporting & auditing</li>
+                                    <li class="flex items-start gap-2"><span class="text-maroon-400 opacity-70">→</span> Data consistency validation</li>
+                                </ul>
+                            </div>
+
+                            <!-- 8. Premium AI Services -->
+                            <div class="service-card bg-[#0A0A0C] border border-gray-800 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-gray-700 group md:col-span-2 relative overflow-hidden">
+                                <div class="absolute -right-10 -top-10 w-40 h-40 bg-maroon-900/40 blur-[50px] rounded-full pointer-events-none"></div>
+                                <div class="w-12 h-12 bg-gray-900 rounded-xl flex items-center justify-center mb-6 transition-all duration-300 border border-gray-800 group-hover:border-maroon-800 group-hover:scale-110 group-hover:rotate-6">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e1708f" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                </div>
+                                <h3 class="font-sans text-xl font-bold text-white mb-4">Premium AI Solutions</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <ul class="font-sans text-sm text-gray-400 space-y-2">
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> Custom AI analytics & Chatbots</li>
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> Predictive machine learning models</li>
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> Automated AI executive summaries</li>
+                                    </ul>
+                                    <ul class="font-sans text-sm text-gray-400 space-y-2">
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> Intelligent anomaly detection</li>
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> AI customer segmentation</li>
+                                        <li class="flex items-start gap-2"><span class="text-maroon-500 opacity-90">→</span> Python Data Pipelines</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ===== EDUCATION VIEW ===== -->
+        <div id="education-view" class="page-view page-hidden-right">
+            <!-- Section 1: Hero & Who We Are -->
+            <section class="pt-32 pb-24 relative z-10 overflow-hidden bg-void">
+                <div class="absolute inset-0 bg-grid-fine opacity-50"></div>
+                <div class="absolute right-[10%] top-[10%] w-[34vw] h-[34vw] bg-maroon-50/70 rounded-full blur-[120px] z-[-1]"></div>
+                
+                <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+                    <div class="inline-flex items-center gap-2 mb-6 px-3 py-1 bg-white border border-border rounded-full shadow-sm scroll-reveal">
+                        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-maroon-600 font-bold">KLOAZ Education</span>
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl text-sand mb-6 tracking-tight scroll-reveal">Monthly Student <br><span class="italic font-light">Intelligence Reports</span></h2>
+                    <p class="font-sans text-lg sm:text-xl md:text-2xl text-maroon-600 font-bold mb-6 sm:mb-8 scroll-reveal">"You send us the Excel. We send you the intelligence."</p>
+                    <p class="font-sans text-base sm:text-lg text-muted max-w-3xl mx-auto leading-relaxed scroll-reveal">
+                        We are NOT software. We are NOT an app. We are a service that transforms a school's simple Excel grade sheet into beautiful, AI-powered, printed intelligence reports — delivered to every parent's hands, every single month.
+                    </p>
+                    <div class="mt-12 flex justify-center scroll-reveal">
+                        <button onclick="openSchoolModal()" class="px-8 py-3 bg-maroon-600 text-white font-bold rounded-full shadow-lg hover:bg-maroon-700 transition-colors">Book a Demo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: How We Work (Timeline) -->
+            <section class="py-20 bg-surface border-t border-border relative z-10">
+                <div class="max-w-5xl mx-auto px-6">
+                    <h2 class="font-serif text-4xl text-sand mb-6 text-center italic scroll-reveal">How We Work</h2>
+                    <p class="text-center text-muted mb-16 max-w-2xl mx-auto scroll-reveal">Teachers don't learn any new software. They don't download any app. They don't change anything they already do. They just send us the same Excel they already prepare.</p>
+                    
+                    <div class="relative">
+                        <!-- Vertical line for timeline -->
+                        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-maroon-200 transform md:-translate-x-1/2"></div>
+                        
+                        <div class="space-y-10 sm:space-y-12">
+                            <!-- Step 1 -->
+                            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group scroll-reveal">
+                                <div class="hidden md:block w-5/12 text-right pr-12">
+                                    <h3 class="font-bold text-sand text-xl mb-2">Teacher Prepares Data</h3>
+                                    <p class="text-sm text-muted">The school's teacher prepares the monthly marks in their normal Excel sheet.</p>
+                                </div>
+                                <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-maroon-600 border-4 border-surface transform -translate-x-1/2 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">1</div>
+                                <div class="md:w-5/12 pl-12">
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-border rounded-md shadow-sm mb-2 md:hidden">
+                                        <h3 class="font-bold text-sand text-sm">Teacher Prepares Data</h3>
+                                    </div>
+                                    <p class="text-sm text-muted md:hidden mb-2">The school's teacher prepares the monthly marks in their normal Excel sheet.</p>
+                                    <div class="inline-flex px-2 py-1 bg-maroon-50 text-maroon-700 rounded text-xs font-bold uppercase tracking-wider">Effort: Zero</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group scroll-reveal">
+                                <div class="md:w-5/12 text-left pl-12 md:pl-0 md:pr-12 md:text-right md:order-1 order-3 mt-2 md:mt-0">
+                                    <div class="inline-flex px-2 py-1 bg-maroon-50 text-maroon-700 rounded text-xs font-bold uppercase tracking-wider">Takes 1 Minute</div>
+                                </div>
+                                <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-maroon-600 border-4 border-surface transform -translate-x-1/2 flex items-center justify-center text-white font-bold text-sm shadow-md z-10 order-2">2</div>
+                                <div class="w-full md:w-5/12 pl-12 order-1 md:order-3">
+                                    <h3 class="font-bold text-sand text-xl mb-2">School Sends Excel</h3>
+                                    <p class="text-sm text-muted">The school emails or WhatsApps the Excel file to our KLOAZ team.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 -->
+                            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group scroll-reveal">
+                                <div class="hidden md:block w-5/12 text-right pr-12">
+                                    <h3 class="font-bold text-sand text-xl mb-2">AI Processing</h3>
+                                    <p class="text-sm text-muted">Our AI Intelligence Engine processes the data — checks history, finds trends, calculates predictions, identifies at-risk students.</p>
+                                </div>
+                                <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-maroon-600 border-4 border-surface transform -translate-x-1/2 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">3</div>
+                                <div class="md:w-5/12 pl-12">
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-border rounded-md shadow-sm mb-2 md:hidden">
+                                        <h3 class="font-bold text-sand text-sm">AI Processing</h3>
+                                    </div>
+                                    <p class="text-sm text-muted md:hidden">Our AI Intelligence Engine processes the data — checks history, finds trends, calculates predictions, identifies at-risk students.</p>
+                                    <div class="inline-flex px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-bold uppercase tracking-wider mt-2 md:mt-0">Fully Automatic</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group scroll-reveal">
+                                <div class="md:w-5/12 text-left pl-12 md:pl-0 md:pr-12 md:text-right md:order-1 order-3 mt-2 md:mt-0">
+                                    <div class="inline-flex px-2 py-1 bg-slate-100 text-slate-700 rounded text-xs font-bold uppercase tracking-wider">Fully Automatic</div>
+                                </div>
+                                <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-maroon-600 border-4 border-surface transform -translate-x-1/2 flex items-center justify-center text-white font-bold text-sm shadow-md z-10 order-2">4</div>
+                                <div class="w-full md:w-5/12 pl-12 order-1 md:order-3">
+                                    <h3 class="font-bold text-sand text-xl mb-2">Report Generation</h3>
+                                    <p class="text-sm text-muted">The system generates beautiful, full-color, 1-page intelligence reports for every student + a confidential report for the Principal.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 5 -->
+                            <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between group scroll-reveal">
+                                <div class="hidden md:block w-5/12 text-right pr-12">
+                                    <h3 class="font-bold text-sand text-xl mb-2">Printing & Delivery</h3>
+                                    <p class="text-sm text-muted">We print the reports on premium paper and deliver them to the school's desk within 24 hours.</p>
+                                </div>
+                                <div class="absolute left-4 md:left-1/2 w-8 h-8 rounded-full bg-maroon-600 border-4 border-surface transform -translate-x-1/2 flex items-center justify-center text-white font-bold text-sm shadow-md z-10">5</div>
+                                <div class="md:w-5/12 pl-12">
+                                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-border rounded-md shadow-sm mb-2 md:hidden">
+                                        <h3 class="font-bold text-sand text-sm">Printing & Delivery</h3>
+                                    </div>
+                                    <p class="text-sm text-muted md:hidden">We print the reports on premium paper and deliver them to the school's desk within 24 hours.</p>
+                                    <div class="inline-flex px-2 py-1 bg-maroon-50 text-maroon-700 rounded text-xs font-bold uppercase tracking-wider mt-2 md:mt-0">Done for you</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Section 3: What We Provide -->
+            <section class="py-24 bg-void relative z-10">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="font-serif text-4xl text-sand mb-6 italic scroll-reveal">What We Provide</h2>
+                        <p class="text-muted max-w-2xl mx-auto scroll-reveal">A comprehensive intelligence suite designed to keep parents informed, principals empowered, and students motivated.</p>
+                    </div>
+
+                    <!-- For Parents -->
+                    <div class="mb-20">
+                        <div class="flex items-center gap-4 mb-8 scroll-reveal">
+                            <div class="w-10 h-10 rounded-full bg-maroon-900 flex items-center justify-center text-maroon-100 font-bold">1</div>
+                            <h3 class="font-sans text-2xl font-bold text-sand">For Every Parent</h3>
+                        </div>
+                        <p class="text-muted mb-8 max-w-3xl scroll-reveal">Every parent receives a stunning, color-printed, 1-page report about their child every month. It contains:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Feature 1 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">Score & Rank</h4>
+                                <p class="text-sm text-muted">Clear visibility on performance: "Your child scored 78.3% and ranks 8th out of 45 students."</p>
+                            </div>
+                            <!-- Feature 2 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors" style="transition-delay: 50ms">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">6-Month Trend</h4>
+                                <p class="text-sm text-muted">A beautiful line chart showing the child's score journey and Month-over-Month changes.</p>
+                            </div>
+                            <!-- Feature 3 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors" style="transition-delay: 100ms">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">Trend Alerts & Risk</h4>
+                                <p class="text-sm text-muted">Early warning banners if a child is silently declining, catching problems before final exams.</p>
+                            </div>
+                            <!-- Feature 4 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors" style="transition-delay: 150ms">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">AI Teacher's Remark</h4>
+                                <p class="text-sm text-muted">A personalized paragraph written by AI in the teacher's voice, unique to each child.</p>
+                            </div>
+                            <!-- Feature 5 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors" style="transition-delay: 200ms">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">Action Checklist</h4>
+                                <p class="text-sm text-muted">3 specific tasks for parents. e.g., "Practice Hindi 30 min daily, focus on Chapter 5."</p>
+                            </div>
+                            <!-- Feature 6 -->
+                            <div class="bg-surface border border-border p-6 rounded-2xl shadow-lg scroll-reveal hover:border-maroon-500/50 transition-colors" style="transition-delay: 250ms">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-4">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand mb-2">Next Month Prediction</h4>
+                                <p class="text-sm text-muted">AI calculates expected future performance: "Expected score next month: 72% (Range: 68-76%)."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- For Principal -->
+                    <div class="mb-20">
+                        <div class="flex items-center gap-4 mb-8 scroll-reveal">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 font-bold">2</div>
+                            <h3 class="font-sans text-2xl font-bold text-sand">For the Principal</h3>
+                        </div>
+                        <p class="text-muted mb-8 max-w-3xl scroll-reveal">The Principal receives a separate, confidential report for school-level decision making:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-gradient-to-br from-surface to-void border border-border p-8 rounded-[2rem] shadow-xl scroll-reveal">
+                                <h4 class="font-bold text-sand text-lg mb-4">Macro View: Class Health</h4>
+                                <ul class="space-y-4 text-sm text-muted">
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>Class Health Score:</strong> Single number (/100) to instantly compare sections (e.g., Class 7-A vs 7-B).</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>6-Metric Dashboard:</strong> Class Avg, Improving Count, Declining Count, At-Risk Count, Attendance, Health Score.</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>Class Trend Chart:</strong> 6-month line chart tracking overall class trajectory.</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>Subject Comparison:</strong> Instantly spot which specific subject crashed this month vs last month.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gradient-to-br from-surface to-void border border-border p-8 rounded-[2rem] shadow-xl scroll-reveal">
+                                <h4 class="font-bold text-sand text-lg mb-4">Micro View: Actionable Data</h4>
+                                <ul class="space-y-4 text-sm text-muted">
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>At-Risk Students List:</strong> Up to 6 students flagged URGENT or WATCH, with specific reasons and scores.</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>Top 5 Students:</strong> Gold/Silver/Bronze rankings with a recommendation to announce in morning assembly.</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>Next Month Prediction:</strong> Predicted class average range + subjects needing urgent attention.</li>
+                                    <li class="flex gap-3"><span class="text-maroon-500">✓</span> <strong>4 Strategic Actions:</strong> Ready-to-execute directives: IMPLEMENT, CELEBRATE, NOTIFY, OPTIMIZE.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement Badges -->
+                    <div>
+                        <div class="flex items-center gap-4 mb-8 scroll-reveal">
+                            <div class="w-10 h-10 rounded-full bg-yellow-900/50 border border-yellow-700/50 flex items-center justify-center text-yellow-500 font-bold">3</div>
+                            <h3 class="font-sans text-2xl font-bold text-sand">Achievement Badges</h3>
+                        </div>
+                        <p class="text-muted mb-8 max-w-3xl scroll-reveal">Printed on every report to celebrate effort, consistency, and excellence.</p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="bg-surface border border-border p-5 rounded-xl text-center shadow-md scroll-reveal hover:-translate-y-1 transition-transform">
+                                <div class="w-11 h-11 mx-auto rounded-full bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-3">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand text-sm mb-1">Most Improved</h4>
+                                <p class="text-[11px] text-muted leading-tight">Score jumped +8% or more.</p>
+                            </div>
+                            <div class="bg-surface border border-border p-5 rounded-xl text-center shadow-md scroll-reveal hover:-translate-y-1 transition-transform" style="transition-delay: 50ms">
+                                <div class="w-11 h-11 mx-auto rounded-full bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-3">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand text-sm mb-1">Star Performer</h4>
+                                <p class="text-[11px] text-muted leading-tight">Overall score ≥ 80%.</p>
+                            </div>
+                            <div class="bg-surface border border-border p-5 rounded-xl text-center shadow-md scroll-reveal hover:-translate-y-1 transition-transform" style="transition-delay: 100ms">
+                                <div class="w-11 h-11 mx-auto rounded-full bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-3">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand text-sm mb-1">Good Attendance</h4>
+                                <p class="text-[11px] text-muted leading-tight">Attendance ≥ 90%.</p>
+                            </div>
+                            <div class="bg-surface border border-border p-5 rounded-xl text-center shadow-md scroll-reveal hover:-translate-y-1 transition-transform" style="transition-delay: 150ms">
+                                <div class="w-11 h-11 mx-auto rounded-full bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 mb-3">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                </div>
+                                <h4 class="font-bold text-sand text-sm mb-1">Learning Momentum</h4>
+                                <p class="text-[11px] text-muted leading-tight">Consistent improvement in best subject.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Section 6: Differentiation (ERPs vs Apps) -->
+            <section class="py-24 bg-void border-t border-border relative z-10">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="font-serif text-4xl text-sand mb-6 italic scroll-reveal">Why We Are Different</h2>
+                        <p class="text-muted max-w-2xl mx-auto scroll-reveal">The fundamental problem with School ERPs and Apps.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                        <!-- ERPs -->
+                        <div class="bg-surface border border-border p-8 rounded-[2rem] shadow-xl scroll-reveal">
+                            <h3 class="font-bold text-sand text-xl mb-4 text-center">Typical School ERPs</h3>
+                            <ul class="space-y-4 text-sm text-muted">
+                                <li class="flex gap-3"><span class="text-red-500">✗</span> <strong>Cost:</strong> ₹50k - ₹5L+ per year for the school.</li>
+                                <li class="flex gap-3"><span class="text-red-500">✗</span> <strong>Setup:</strong> 2-6 months to implement.</li>
+                                <li class="flex gap-3"><span class="text-red-500">✗</span> <strong>Effort:</strong> Teachers must learn complex software.</li>
+                                <li class="flex gap-3"><span class="text-red-500">✗</span> <strong>Format:</strong> Digital only. Confusing dashboards.</li>
+                                <li class="flex gap-3"><span class="text-red-500">✗</span> <strong>Analysis:</strong> Shows raw data. Does not analyze it.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- KLOAZ -->
+                        <div class="bg-gradient-to-br from-maroon-50 to-white border border-maroon-200 p-6 sm:p-8 rounded-[2rem] shadow-xl scroll-reveal" style="transition-delay: 100ms">
+                            <h3 class="font-bold text-maroon-900 text-xl mb-4 text-center">KLOAZ Education</h3>
+                            <ul class="space-y-4 text-sm text-sand">
+                                <li class="flex gap-3"><span class="text-maroon-600 font-bold">✓</span> <strong>Cost:</strong> Zero to school. Parents pay ₹30/month.</li>
+                                <li class="flex gap-3"><span class="text-maroon-600 font-bold">✓</span> <strong>Setup:</strong> Zero setup. Start in 24 hours.</li>
+                                <li class="flex gap-3"><span class="text-maroon-600 font-bold">✓</span> <strong>Effort:</strong> Zero training. Teachers use existing Excel.</li>
+                                <li class="flex gap-3"><span class="text-maroon-600 font-bold">✓</span> <strong>Format:</strong> Beautiful printed physical reports.</li>
+                                <li class="flex gap-3"><span class="text-maroon-600 font-bold">✓</span> <strong>Analysis:</strong> AI analyzes trends, predicts, and flags risks.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface border border-border p-8 rounded-2xl shadow-md text-center max-w-4xl mx-auto scroll-reveal">
+                        <p class="text-muted text-sm md:text-base leading-relaxed">
+                            <strong class="text-sand">ERPs are filing cabinets.</strong> They store data. They show parents a screen that says "Math: 55, Science: 72."<br><br>
+                            <strong class="text-maroon-500">KLOAZ is an intelligence engine.</strong> We tell parents: "Your child's Math dropped 12% in 3 months. Focus on Hindi for 30 minutes daily. Expected score next month: 52% unless action is taken NOW."<br><br>
+                            <span class="font-serif italic text-lg text-sand">ERPs show WHAT happened. KLOAZ tells parents WHAT TO DO about it.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- Section 7: Problems We Solve -->
+            <section class="py-24 bg-surface border-t border-border relative z-10">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="font-serif text-4xl text-sand mb-6 italic scroll-reveal">Problems We Solve</h2>
+                        <p class="text-muted max-w-2xl mx-auto scroll-reveal">Transforming challenges into intelligence for every stakeholder.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- For Schools -->
+                        <div class="bg-void border border-border p-8 rounded-2xl shadow-lg scroll-reveal">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+                                </div>
+                                <h3 class="font-bold text-sand text-xl">For Schools</h3>
+                            </div>
+                            <ul class="space-y-4 text-sm text-muted">
+                                <li><strong class="text-sand block mb-1">"Report cards look boring"</strong> Our reports are beautiful; parents proudly show them off. Your school looks premium.</li>
+                                <li><strong class="text-sand block mb-1">"Teachers spend days on remarks"</strong> AI writes 100 personalized, intelligent remarks in 5 seconds.</li>
+                                <li><strong class="text-sand block mb-1">"We lose students to competitors"</strong> Parents at other schools will wish they had KLOAZ. Retain and attract students.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- For Principals -->
+                        <div class="bg-void border border-border p-8 rounded-2xl shadow-lg scroll-reveal" style="transition-delay: 100ms">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+                                </div>
+                                <h3 class="font-bold text-sand text-xl">For Principals</h3>
+                            </div>
+                            <ul class="space-y-4 text-sm text-muted">
+                                <li><strong class="text-sand block mb-1">"I don't have time to analyze"</strong> One Class Health Score tells you everything. Compare classes instantly.</li>
+                                <li><strong class="text-sand block mb-1">"I only find out at final exams"</strong> Early Warning System flags declining students 6 months before finals.</li>
+                                <li><strong class="text-sand block mb-1">"Parent meetings are stressful"</strong> Parents already have the answers. Meetings become celebrations, not confrontations.</li>
+                            </ul>
+                        </div>
+
+                        <!-- For Parents -->
+                        <div class="bg-void border border-border p-8 rounded-2xl shadow-lg scroll-reveal" style="transition-delay: 200ms">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-xl bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </div>
+                                <h3 class="font-bold text-sand text-xl">For Parents</h3>
+                            </div>
+                            <ul class="space-y-4 text-sm text-muted">
+                                <li><strong class="text-sand block mb-1">"I don't understand the report"</strong> Color-coded bars, 5-dot ratings, and simple language. Complete clarity.</li>
+                                <li><strong class="text-sand block mb-1">"I don't know what to focus on"</strong> We give 3 specific action items to practice at home every month.</li>
+                                <li><strong class="text-sand block mb-1">"No one celebrates my child"</strong> We print achievement badges to celebrate effort, consistency, and wins.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 8 & 9: Benefits Summary & Promise -->
+            <section class="py-24 bg-void border-t border-border relative z-10 overflow-hidden">
+                <div class="absolute left-[10%] top-[10%] w-[40vw] h-[40vw] bg-maroon-50/70 rounded-full blur-[150px] z-[-1]"></div>
+                
+                <div class="max-w-4xl mx-auto px-6 text-center">
+                    <h2 class="font-serif text-4xl sm:text-5xl text-sand mb-8 italic scroll-reveal">The KLOAZ Promise</h2>
+                    
+                    <div class="relative overflow-hidden bg-gradient-to-br from-maroon-900 via-maroon-800 to-[#3a0c1d] border border-maroon-600/40 p-7 sm:p-12 md:p-16 rounded-3xl sm:rounded-[2.5rem] shadow-2xl scroll-reveal">
+                        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-maroon-500/25 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-maroon-400/15 blur-3xl"></div>
+                        <div class="relative z-10">
+                            <span class="inline-block font-mono text-[10px] sm:text-xs tracking-[0.22em] uppercase text-maroon-200 border border-white/20 bg-white/10 px-3.5 py-1 rounded-full mb-6">KLOAZ Education Commitment</span>
+                            <p class="text-lg sm:text-xl md:text-2xl text-white font-serif leading-relaxed italic mb-8 max-w-2xl mx-auto">
+                                "For just ₹30 per month — less than the cost of one notebook — every parent in your school will receive a beautiful, AI-powered, printed intelligence report that tells them exactly where their child stands, what to focus on, what's coming next month, and celebrates every win along the way."
+                            </p>
+                            <div class="w-16 h-px bg-white/25 mx-auto mb-6"></div>
+                            <p class="font-mono text-maroon-100 font-semibold tracking-[0.16em] uppercase text-[11px] sm:text-xs mb-8 sm:mb-10">Zero software. Zero training. Zero effort. Just results.</p>
+                            
+                            <button onclick="openSchoolModal()" class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-white text-maroon-900 font-sans font-semibold rounded-full shadow-lg hover:bg-maroon-50 hover:-translate-y-0.5 transition-all text-base sm:text-lg">Bring KLOAZ to Your School</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== ABOUT US VIEW ===== -->
+        <div id="about-view" class="page-view page-hidden-right">
+            <section class="py-24 relative z-10 min-h-screen overflow-hidden bg-void">
+                <div class="absolute inset-0 bg-grid-fine opacity-50 z-0"></div>
+                <div class="absolute left-[-5%] top-[5%] w-[40vw] h-[40vw] bg-maroon-50/70 rounded-full blur-[120px] z-[-1]"></div>
+                <div class="absolute right-[10%] bottom-[10%] w-[30vw] h-[30vw] bg-slate-100/80 rounded-full blur-[100px] z-[-1]"></div>
+                
+                <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+                    
+                    <!-- HERO -->
+                    <div class="flex flex-col md:flex-row items-end justify-between gap-8 mb-20 service-rise">
+                        <div class="max-w-3xl">
+                            <div class="inline-flex items-center gap-2 mb-5 px-3 py-1 bg-white border border-maroon-100 rounded-full shadow-sm">
+                                <span class="w-1.5 h-1.5 rounded-full bg-maroon-500 animate-pulse"></span>
+                                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-maroon-600 font-medium">The Kloaz Origin</span>
+                            </div>
+                            <h2 class="font-sans text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-5 leading-[1.05] text-sand">
+                                We engineer <br><span class="text-muted italic font-serif font-normal">clarity from chaos.</span>
+                            </h2>
+                        </div>
+                        <div class="pb-4">
+                            <button onclick="closeAboutPage()" class="btn-ripple border border-border text-sand hover:bg-panel py-3 px-6 rounded-full transition-all font-medium text-sm flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                                Back to Home
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- WHAT WE DO & WHO WE ARE -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 scroll-reveal gap-6 sm:gap-8 mb-16 sm:mb-20 service-rise service-stagger-1">
+                        <!-- What We Do -->
+                        <div class="bg-surface border border-border p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] transition-all hover:shadow-xl hover:border-maroon-200 group">
+                            <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-6 border border-border group-hover:scale-110 transition-transform">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                            </div>
+                            <h3 class="font-mono text-xs uppercase tracking-widest text-maroon-600 font-bold mb-3">What We Do</h3>
+                            <h4 class="font-sans text-2xl font-bold text-sand mb-4">Transforming raw data into revenue engines.</h4>
+                            <p class="text-muted leading-relaxed font-light">We take your fragmented spreadsheets, messy ERP exports, and disconnected software systems, and turn them into crystal-clear, automated dashboards. We build the intelligence layer your business needs to scale predictably.</p>
+                        </div>
+                        
+                        <!-- Who We Are -->
+                        <div class="bg-[#0A0A0C] border border-gray-800 p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] text-white transition-all hover:shadow-2xl hover:border-gray-700 relative overflow-hidden group">
+                            <div class="absolute -right-20 -top-20 w-64 h-64 bg-maroon-900/30 blur-[60px] rounded-full pointer-events-none"></div>
+                            <h3 class="font-mono text-xs uppercase tracking-widest text-maroon-500 font-bold mb-3 relative z-10">Who We Are</h3>
+                            <h4 class="font-sans text-2xl font-bold mb-4 relative z-10">Data architects & business strategists.</h4>
+                            <p class="text-gray-400 leading-relaxed font-light mb-6 relative z-10">Kloaz is an elite collective of data engineers, certified analysts, and system architects. We partner closely with ambitious business leaders, acting as an extension of their internal teams to design scalable data infrastructures, uncover hidden revenue opportunities, and automate complex reporting workflows. Our goal is to shift your focus from manual data gathering to confident, strategic execution.</p>
+                            <div class="flex flex-wrap gap-2 relative z-10">
+                                <span class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-full text-xs font-mono text-gray-300">Data Engineering</span>
+                                <span class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-full text-xs font-mono text-gray-300">BI Development</span>
+                                <span class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-full text-xs font-mono text-gray-300">Predictive Analytics</span>
+                                <span class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-full text-xs font-mono text-gray-300">System Architecture</span>
+                                <span class="px-3 py-1 bg-gray-900 border border-gray-700 rounded-full text-xs font-mono text-gray-300">Financial Modeling</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WHY WE STARTED -->
+                    <div class="mb-16 sm:mb-24 service-rise service-stagger-2">
+                        <div class="glass-panel scroll-reveal p-6 sm:p-10 md:p-16 rounded-3xl sm:rounded-[2.5rem] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-maroon-400 to-maroon-600"></div>
+                            <div class="max-w-3xl mx-auto text-center">
+                                <h3 class="font-mono text-xs uppercase tracking-widest text-maroon-600 font-bold mb-6">Why We Started</h3>
+                                <p class="font-serif text-2xl md:text-3xl italic text-sand leading-relaxed mb-6">
+                                    "We watched incredible businesses choke on their own growth because their data was locked inside messy spreadsheets and silos."
+                                </p>
+                                <p class="text-muted leading-relaxed font-light text-lg">
+                                    Business leaders shouldn't have to spend their weekends wrangling Excel formulas just to figure out if they made a profit. We built Kloaz to completely eliminate manual reporting, giving operators their time—and their confidence—back.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INDUSTRIES WE HELP -->
+                    <div class="mb-24 service-rise service-stagger-3">
+                        <div class="text-center mb-12">
+                            <h2 class="font-sans text-3xl font-bold text-sand mb-3 scroll-reveal">Industries We Empower</h2>
+                            <p class="text-muted font-light">Custom analytics architecture tailored for specific sector challenges.</p>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">Retail</div>
+                            </div>
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">E-commerce</div>
+                            </div>
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">Finance</div>
+                            </div>
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">Healthcare</div>
+                            </div>
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">Manufacturing</div>
+                            </div>
+                            <div class="bg-void border border-border p-6 rounded-2xl text-center hover:-translate-y-1 hover:border-maroon-200 hover:shadow-lg transition-all duration-300">
+                                <div class="w-10 h-10 mx-auto bg-maroon-50 rounded-full flex items-center justify-center mb-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></div>
+                                <div class="font-sans font-semibold text-sand text-sm">Logistics</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MISSION -->
+                    <div class="text-center py-16 border-t border-border service-rise service-stagger-3">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-maroon-50 mb-6">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C74B6D" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl italic text-sand mb-6 scroll-reveal">Our Mission</h2>
+                        <p class="font-sans text-xl md:text-2xl font-medium text-sand max-w-4xl mx-auto leading-relaxed">
+                            To build scalable intelligence architectures that allow business leaders to stop fighting their data, and start using it to command their markets.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div id="manifesto-view" class="page-view page-hidden-right">
+            <section class="pt-24 sm:pt-32 pb-16 sm:pb-32 bg-void relative z-10 min-h-screen">
+                <div class="max-w-7xl mx-auto px-5 sm:px-6 text-center mb-16 sm:mb-24 relative z-20">
+                    <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl italic text-sand mb-6 tracking-tight">The Kloaz Narrative</h2>
+                    <p class="font-sans text-base sm:text-xl text-muted max-w-2xl mx-auto">From messy spreadsheets to actionable business intelligence. Here is how our analytics engine works.</p>
+                </div>
+                <div class="relative max-w-3xl mx-auto px-5 sm:px-6 flex flex-col items-center pb-12 sm:pb-20">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px border-l-2 border-dashed border-maroon-200 -translate-x-1/2 z-0"></div>
+                    <div class="relative z-10 glass-panel scroll-reveal p-6 sm:p-8 md:p-12 w-full max-w-2xl text-center rounded-xl mb-10 sm:mb-12 shadow-xl border-t border-maroon-400">
+                        <span class="font-mono text-xs uppercase tracking-widest text-maroon-500 mb-3 block font-bold">Step 01</span>
+                        <h3 class="font-sans text-xl sm:text-2xl font-bold text-sand mb-4">Data Ingestion Engine</h3>
+                        <p class="text-muted leading-relaxed font-light text-sm sm:text-base">Connect Excel files, CSV exports, Tally, ERPs, and databases. We absorb the chaos from all your business data sources.</p>
+                    </div>
+                    <div class="relative z-10 bg-white p-4 rounded-full border border-border mb-10 sm:mb-12 float-slow shadow-lg translate-x-0 md:translate-x-24">
+                        <svg width="60" height="60" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot"><rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" /><rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" /><rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" /><rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" /><rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" /><rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" /><rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></svg>
+                    </div>
+                    <div class="relative z-10 glass-panel scroll-reveal p-6 sm:p-8 md:p-12 w-full max-w-2xl text-center rounded-xl mb-10 sm:mb-12 shadow-xl border-t border-maroon-400">
+                        <span class="font-mono text-xs uppercase tracking-widest text-maroon-500 mb-3 block font-bold">Step 02</span>
+                        <h3 class="font-sans text-xl sm:text-2xl font-bold text-sand mb-4">Normalization & Cleaning</h3>
+                        <p class="text-muted leading-relaxed font-light text-sm sm:text-base">Raw data is useless data. Our system automatically scrubs, standardizes, and structures records into a single, unified language of metrics.</p>
+                    </div>
+                    <div class="relative z-10 bg-white p-4 rounded-full border border-border mb-10 sm:mb-12 float-slow shadow-lg translate-x-0 md:-translate-x-24 scale-x-[-1] flex items-end gap-2">
+                        <svg width="60" height="60" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot"><rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" /><rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" /><rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" /><rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" /><rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" /><rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" /><rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></svg>
+                        <div class="w-3 h-3 bg-maroon-500 rounded-full animate-bounce shadow-sm mb-1 ml-1"></div>
+                    </div>
+                    <div class="relative z-10 glass-panel scroll-reveal p-6 sm:p-8 md:p-12 w-full max-w-2xl text-center rounded-xl mb-10 sm:mb-12 shadow-xl border-t border-maroon-400">
+                        <span class="font-mono text-xs uppercase tracking-widest text-maroon-500 mb-3 block font-bold">Step 03</span>
+                        <h3 class="font-sans text-xl sm:text-2xl font-bold text-sand mb-4">Predictive Modeling</h3>
+                        <p class="text-muted leading-relaxed font-light text-sm sm:text-base">We deploy statistical models to identify business trajectories before they solidify. The system flags early warning indicators for revenue, margin, and inventory.</p>
+                    </div>
+                    <div class="relative z-10 bg-white p-4 rounded-full border border-border mb-10 sm:mb-12 float-slow shadow-lg translate-x-0 md:translate-x-24">
+                        <svg width="60" height="60" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot"><rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" /><rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" /><rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" /><rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" /><rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" /><rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="10" y="8" width="6" height="2" fill="#27272A" /><rect x="11" y="8" width="1" height="1" fill="#FFFFFF" opacity="0.6" /><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></svg>
+                    </div>
+                    <div class="relative z-10 glass-panel scroll-reveal p-6 sm:p-8 md:p-12 w-full max-w-2xl text-center rounded-xl mb-10 sm:mb-12 shadow-xl border-t border-maroon-400">
+                        <span class="font-mono text-xs uppercase tracking-widest text-maroon-500 mb-3 block font-bold">Step 04</span>
+                        <h3 class="font-sans text-xl sm:text-2xl font-bold text-sand mb-4">Business Translation</h3>
+                        <p class="text-muted leading-relaxed font-light text-sm sm:text-base">Numbers don't decide. Our reporting layers convert complex data matrices into clear, actionable dashboards and reports that leaders can use immediately.</p>
+                    </div>
+                    <div class="relative z-10 bg-white p-4 rounded-full border border-border mb-10 sm:mb-12 float-slow shadow-lg translate-x-0 md:-translate-x-24 scale-x-[-1] flex items-center gap-1">
+                        <svg width="60" height="60" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot"><rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" /><rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" /><rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" /><rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" /><rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" /><rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" /><rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect><rect x="11" y="11" width="2" height="1" fill="#A1A1AA" /><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></svg>
+                        <div class="w-2 h-2 bg-maroon-500 rounded-sm animate-pulse mb-6 ml-1"></div>
+                    </div>
+                    <div class="relative z-10 glass-panel scroll-reveal p-6 sm:p-8 md:p-12 w-full max-w-2xl text-center rounded-xl mb-10 sm:mb-12 shadow-xl border-t border-maroon-400">
+                        <span class="font-mono text-xs uppercase tracking-widest text-maroon-500 mb-3 block font-bold">Step 05</span>
+                        <h3 class="font-sans text-xl sm:text-2xl font-bold text-sand mb-4">Actionable Intelligence</h3>
+                        <p class="text-muted leading-relaxed font-light text-sm sm:text-base">With the data decoded, we deliver pure foresight. Business leaders spend zero time formatting spreadsheets and 100% of their time making profitable decisions.</p>
+                    </div>
+                    <div class="relative z-10 bg-white p-4 rounded-full border border-border float-slow shadow-lg translate-x-0 md:translate-x-24">
+                        <svg width="60" height="60" viewBox="0 0 20 16" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" /><rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" /><rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" /><rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" /><rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" /><rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" /><rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" /><rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="15" y="2" width="1" height="11" fill="#E4E4E7" /><rect x="16" y="3" width="4" height="3" fill="#C74B6D" /></svg>
+                    </div>
+                </div>
+                <div class="text-center mt-10 pb-20 relative z-10">
+                    <button onclick="closeManifesto()" class="bg-sand text-void font-sans font-medium py-3.5 px-10 rounded-full hover:bg-black transition-all shadow-lg hover:-translate-y-1 transform">Return to System</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== CAREERS VIEW (INTERNSHIPS) ===== -->
+        <div id="careers-view" class="page-view page-hidden-right">
+        <section class="pt-24 sm:pt-32 pb-16 sm:pb-32 relative z-10 min-h-screen bg-void flex flex-col items-center">
+            <div class="absolute inset-0 bg-grid-fine opacity-50 z-0"></div>
+            <div class="absolute right-[10%] top-[20%] w-[40vw] h-[40vw] bg-maroon-50/70 rounded-full blur-[120px] z-[-1]"></div>
+            
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 relative z-10 w-full mt-4 sm:mt-10">
+                <div class="flex flex-col lg:flex-row gap-10 lg:gap-16 mb-14 sm:mb-20 items-center">
+                    <!-- Left: Motivation -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-flex items-center gap-2 mb-6 px-3 py-1 bg-white border border-border rounded-full shadow-sm">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-maroon-600 font-bold">Join the Team</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl italic text-sand mb-6 tracking-tight">Launch Your<br>Future.</h2>
+                        <p class="font-sans text-lg sm:text-xl text-sand font-medium mb-4">Don't just be another cog in a machine. Be the engine.</p>
+                        <p class="font-sans text-base sm:text-lg text-muted leading-relaxed">
+                            Kloaz is built by young, ambitious builders who believe that age doesn't define capability. If you are hungry to learn, fiercely curious, and ready to take real ownership of your work, this is your launchpad. Skip the boring corporate internship. Come build real products, solve hard data problems, and accelerate your career 10x faster with us.
+                        </p>
+                    </div>
+
+                    <!-- Right: Perks -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="bg-surface border-2 border-border p-6 sm:p-8 md:p-10 rounded-3xl sm:rounded-[2.5rem] shadow-xl scroll-reveal">
+                            <h2 class="font-sans text-2xl font-bold text-sand mb-4">The Kloaz Internship</h2>
+                            <p class="text-muted mb-6 leading-relaxed text-sm">At Kloaz, you won't be fetching coffee or doing data entry. You will be building real data pipelines and dashboards alongside the founders. Get your hands dirty from day one.</p>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                                <div class="flex gap-3.5 items-start">
+                                    <div class="w-9 h-9 rounded-lg bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0 mt-0.5">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-sand text-sm mb-1">Direct Mentorship</h3>
+                                        <p class="text-[11px] text-muted leading-relaxed">Work directly with founders and learn how a tech startup operates.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3.5 items-start">
+                                    <div class="w-9 h-9 rounded-lg bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0 mt-0.5">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-sand text-sm mb-1">Real Impact</h3>
+                                        <p class="text-[11px] text-muted leading-relaxed">Your code and analysis will be used by real clients.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3.5 items-start">
+                                    <div class="w-9 h-9 rounded-lg bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0 mt-0.5">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-sand text-sm mb-1">Full-Time Potential</h3>
+                                        <p class="text-[11px] text-muted leading-relaxed">Our best interns will be the first people we hire full-time.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-3.5 items-start">
+                                    <div class="w-9 h-9 rounded-lg bg-maroon-50 border border-maroon-100 flex items-center justify-center text-maroon-600 shrink-0 mt-0.5">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-sand text-sm mb-1">Flexible Schedule</h3>
+                                        <p class="text-[11px] text-muted leading-relaxed">We care about output, not hours. Fit this around your classes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-5xl mx-auto">
+                    <h3 class="font-sans text-2xl font-bold text-sand mb-8 text-center">Open Internship Roles</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Role 1 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">Data Science Intern</h4>
+                            <p class="text-sm text-muted mt-1">Help build predictive models and analyze client data.</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal delay-100">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">Frontend Developer Intern</h4>
+                            <p class="text-sm text-muted mt-1">Help build beautiful client-facing dashboards (React/Tailwind).</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+                    
+                    <!-- Role 3 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal delay-200">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">Growth Marketing Intern</h4>
+                            <p class="text-sm text-muted mt-1">Help us figure out how to acquire our first 100 B2B customers.</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+
+                    <!-- Role 4 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal delay-[300ms]">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">AI/ML Intern</h4>
+                            <p class="text-sm text-muted mt-1">Help build and train machine learning models for predictive analytics.</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+
+                    <!-- Role 5 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal delay-[400ms]">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">Data Analyst Intern</h4>
+                            <p class="text-sm text-muted mt-1">Clean, analyze, and visualize data to uncover actionable insights.</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+
+                    <!-- Role 6 -->
+                    <div class="bg-surface border border-border p-5 sm:p-6 rounded-xl hover:border-maroon-300 transition-colors cursor-pointer group flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-reveal delay-[500ms]">
+                        <div>
+                            <h4 class="font-bold text-sand text-lg group-hover:text-maroon-600 transition-colors">Business Analyst Intern</h4>
+                            <p class="text-sm text-muted mt-1">Bridge the gap between data insights and business strategy.</p>
+                        </div>
+                        <button onclick="openContactModal()" class="text-maroon-600 font-mono text-xs font-bold border border-maroon-200 px-4 py-2 rounded-full group-hover:bg-maroon-50 transition-colors shrink-0">APPLY</button>
+                    </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        </div>
+    </div> <!-- end page-wrapper -->
+
+    <!-- ===== MISSION APPROACH HIPNO ===== -->
+    <div id="mission-approach-hipno" aria-hidden="true">
+        <svg id="mission-approach-svg" width="78" height="78" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-2xl face-left">
+            <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+            <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+            <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+            <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+            <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+            <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+            <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+            <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+            <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+            <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+        </svg>
+    </div>
+
+    <!-- ===== MISSION BOOK OVERLAY ===== -->
+    <div id="mission-book-overlay">
+        <button id="mission-book-close" class="absolute top-6 right-6 border border-white/30 text-white/90 font-mono text-xs px-3 py-2 rounded hover:bg-white/10 transition-colors">EXIT [X]</button>
+        <div id="mission-book-shell" class="relative">
+            <div id="mission-book-stage" class="relative bg-[#2c1e16] border-4 border-[#1a110d] rounded-[28px] shadow-[0_40px_90px_rgba(0,0,0,0.65)] overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-[#1a110d] via-[#3e2723] to-[#1a110d]"></div>
+                <div class="mission-book-cover mission-book-cover-left"></div>
+                <div class="mission-book-cover mission-book-cover-right"></div>
+                <div class="mission-book-spine"></div>
+                <div id="mission-book-pages" class="grid grid-cols-1 md:grid-cols-2 scroll-reveal gap-0 pt-3">
+                    <div class="mission-page mission-page-left p-6 md:p-8">
+                        <div class="mission-folio">PAGE 01</div>
+                        <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-3">OUR MISSION</div>
+                        <h3 class="font-sans text-3xl font-bold text-sand mb-4">Data-Driven Growth for Every Business</h3>
+                        <p class="font-sans text-sm text-muted leading-relaxed mb-5">We started Kloaz to make analytics practical for growing businesses. Our goal is to reduce manual reporting, uncover opportunities, and help teams make confident decisions using data they already have.</p>
+                        <div class="mission-placeholder-block p-4 rounded-lg mb-5">
+                            <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-2">Core Values</div>
+                            <ul class="text-xs text-muted space-y-2 font-sans leading-relaxed">
+                                <li>• Transparency & Accuracy</li>
+                                <li>• Data Security</li>
+                                <li>• Simplicity Over Complexity</li>
+                                <li>• Long-term Partnerships</li>
+                            </ul>
+                        </div>
+                        <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-2">What We Solve</div>
+                        <ul class="text-xs text-muted space-y-2 font-sans leading-relaxed">
+                            <li>Declining sales without visibility</li>
+                            <li>Shrinking profit margins</li>
+                            <li>Scattered data across Excel files</li>
+                            <li>Decisions based on guesswork</li>
+                        </ul>
+                    </div>
+                    <div class="mission-page mission-page-right p-6 md:p-8">
+                        <div class="mission-folio">PAGE 02</div>
+                        <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-3">OUR VISION</div>
+                        <h3 class="font-sans text-3xl font-bold text-sand mb-4">Become the most trusted data analytics partner</h3>
+                        <p class="font-sans text-sm text-muted leading-relaxed mb-5">We work with the tools your business already uses — Excel, Power BI, Python, SQL, Tableau, Looker Studio, and more. Our 5-step process ensures fast results.</p>
+                        <div class="mission-placeholder-block p-4 rounded-lg mb-5">
+                            <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-2">Our Process</div>
+                            <ul class="text-xs text-muted space-y-2 font-sans leading-relaxed">
+                                <li>01 — Understand your business</li>
+                                <li>02 — Collect your data</li>
+                                <li>03 — Clean and organize</li>
+                                <li>04 — Build dashboards</li>
+                                <li>05 — Deliver insights & support</li>
+                            </ul>
+                        </div>
+                        <div class="font-mono text-[10px] text-maroon-600 uppercase tracking-widest font-bold mb-2">Industries We Serve</div>
+                        <ul class="text-xs text-muted space-y-2 font-sans leading-relaxed">
+                            <li>Retail · Manufacturing · Healthcare</li>
+                            <li>E-commerce · Finance · Real Estate</li>
+                            <li>Restaurants · Logistics · Pharma</li>
+                        </ul>
+                        <div class="mission-signal">Your data story begins here</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="js/app.js"></script>
+
+    <!-- ===== CHATBOT ===== -->
+    <div id="hipno-chatbot-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="hipno-chat-window" class="hidden mb-3 sm:mb-4 w-[calc(100vw-2rem)] sm:w-[340px] h-[min(450px,calc(100dvh-6.5rem))] sm:h-[450px] bg-white/95 backdrop-blur-xl border border-border shadow-2xl rounded-2xl flex flex-col overflow-hidden transition-all duration-300 origin-bottom-right scale-95 opacity-0">
+            <!-- Header -->
+            <div class="bg-maroon-900 text-white p-4 flex items-center justify-between shadow-md relative z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center border border-white/20 pt-1 pl-0.5">
+                        <svg width="24" height="24" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-sm">
+                            <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                            <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                            <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                            <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                            <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                            <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                            <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                            <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                            <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                            <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-sans font-bold text-sm leading-tight">Hipno Assistant</h4>
+                        <p class="font-mono text-[9px] text-maroon-200 uppercase tracking-widest leading-none mt-0.5">Kloaz AI Agent</p>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot()" class="text-white/70 hover:text-white transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="hipno-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50">
+                <div class="flex items-start gap-2">
+                    <div class="w-6 h-6 bg-maroon-100 rounded-full flex items-center justify-center shrink-0 border border-maroon-200 mt-1">
+                        <span class="font-mono text-[8px] font-bold text-maroon-700">HP</span>
+                    </div>
+                    <div class="bg-white border border-border rounded-2xl rounded-tl-sm px-4 py-2 text-sm text-sand shadow-sm leading-relaxed max-w-[85%]">
+                        Hello! I'm Hipno, the Kloaz AI assistant. How can I help you with your data analytics today?
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="p-3 border-t border-border bg-white relative">
+                <!-- Suggestions Dropdown -->
+                <div id="hipno-suggestions" class="absolute bottom-[calc(100%-1px)] left-0 w-full bg-white border border-border rounded-t-xl shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)] max-h-48 overflow-y-auto hidden flex-col divide-y divide-border z-20">
+                </div>
+
+                <form id="hipno-chat-form" class="flex gap-2 relative z-30" onsubmit="handleChatSubmit(event)">
+                    <input type="text" id="hipno-chat-input" oninput="handleChatInput()" class="flex-1 bg-surface border border-border rounded-full px-4 py-2 text-base sm:text-sm text-sand outline-none focus:border-maroon-500 transition-colors shadow-inner" placeholder="Ask Hipno anything..." autocomplete="off">
+                    <button type="submit" class="bg-maroon-600 hover:bg-maroon-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors shrink-0 shadow-md">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <button id="hipno-chat-fab" onclick="toggleChatbot()" aria-label="Open Hipno assistant" class="w-14 h-14 sm:w-16 sm:h-16 bg-white border border-maroon-100 rounded-full shadow-2xl hover:shadow-maroon-500/20 flex items-center justify-center transition-all hover:scale-105 group relative pt-1 pl-1">
+            <div class="absolute inset-0 bg-maroon-50 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 ease-out origin-center"></div>
+            <svg width="36" height="36" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" class="hipno-mascot drop-shadow-md relative z-10">
+                <rect x="4" y="3" width="8" height="1" fill="#6b1834" /><rect x="3" y="4" width="10" height="1" fill="#9f2a4f" />
+                <rect x="2" y="5" width="12" height="1" fill="#C74B6D" /><rect x="1" y="6" width="13" height="1" fill="#9f2a4f" />
+                <rect x="1" y="7" width="12" height="1" fill="#6b1834" /><rect x="1" y="8" width="11" height="1" fill="#C74B6D" />
+                <rect x="5" y="6" width="6" height="5" fill="#FFFFFF" /><rect x="4" y="7" width="8" height="5" fill="#F4F4F5" />
+                <rect x="3" y="8" width="10" height="5" fill="#E4E4E7" /><rect x="2" y="9" width="12" height="4" fill="#F4F4F5" />
+                <rect x="10" y="8" width="4" height="4" fill="#FFFFFF" /><rect x="13" y="9" width="2" height="2" fill="#FFFFFF" />
+                <rect x="14" y="10" width="2" height="1" fill="#E4E4E7" /><rect x="15" y="9" width="1" height="1" fill="#27272A" />
+                <rect x="11" y="9" width="1" height="1" fill="#27272A"><animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;0.92;0.95;0.98;1" dur="4s" repeatCount="indefinite"/></rect>
+                <g class="leg-f1"><rect x="4" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="9" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+                <g class="leg-f2"><rect x="5" y="13" width="2" height="1" fill="#A1A1AA" /><rect x="8" y="13" width="2" height="1" fill="#A1A1AA" /></g>
+            </svg>
+            <div id="chat-badge" class="absolute top-0 right-0 w-4 h-4 bg-maroon-600 border-2 border-white rounded-full flex items-center justify-center shadow-sm">
+                <div class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></div>
+            </div>
+        </button>
+    </div>
+        
+    
+    </body>
+</html>
